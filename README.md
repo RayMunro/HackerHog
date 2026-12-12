@@ -10,6 +10,7 @@ Ray Munro's Community Applications feed for Unraid: a collection of Docker apps 
 | <img src="https://raw.githubusercontent.com/RayMunro/docker-safeguard/main/app/static/icon.png" width="32"> | Docker Safeguard | [`templates/docker-safeguard.xml`](templates/docker-safeguard.xml) | [RayMunro/docker-safeguard](https://github.com/RayMunro/docker-safeguard) |
 | <img src="https://raw.githubusercontent.com/RayMunro/plexgaps/main/icon.png" width="32"> | PlexGaps | [`templates/plexgaps.xml`](templates/plexgaps.xml) | [RayMunro/plexgaps](https://github.com/RayMunro/plexgaps) |
 | <img src="https://raw.githubusercontent.com/RayMunro/delugecarousel/main/icon.png" width="32"> | Deluge Carousel | [`templates/delugecarousel.xml`](templates/delugecarousel.xml) | [RayMunro/delugecarousel](https://github.com/RayMunro/delugecarousel) |
+| <img src="https://raw.githubusercontent.com/RayMunro/sweeparr/main/icon.png" width="32"> | Sweeparr | [`templates/sweeparr.xml`](templates/sweeparr.xml) | [RayMunro/sweeparr](https://github.com/RayMunro/sweeparr) |
 
 ## Plugins (`plugins/`)
 

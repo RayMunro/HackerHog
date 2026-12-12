@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>sweeparr</Name>
+  <Repository>ghcr.io/raymunro/sweeparr:latest</Repository>
+  <Registry>https://github.com/RayMunro/sweeparr/pkgs/container/sweeparr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RayMunro/sweeparr/issues</Support>
+  <Project>https://github.com/RayMunro/sweeparr</Project>
+  <Overview>Sweeparr removes finished Sonarr and Radarr downloads that contain nothing importable, such as ones with only an .exe file. It removes them from the app and the download client, deletes the files, blocklists the release and lets the app search again. A web page shows both queues, what will happen to each download, the removal history and all settings. It starts in dry run so you can check its choices first.</Overview>
+  <Category>Downloaders: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8115]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/RayMunro/HackerHog/main/templates/sweeparr.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/RayMunro/sweeparr/main/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/RayMunro/sweeparr/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/RayMunro/sweeparr/main/docs/screenshot.jpg</Screenshot>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Sonarr and/or Radarr (version 3 API), and access to the folder your downloads are saved in.</Requires>
+  <License>GPL-3.0-or-later</License>
+  <MinVer>6.12.0</MinVer>
+  <Date>2026-12-12</Date>
+  <Config Name="Web interface port" Target="8115" Default="8115" Mode="tcp" Description="Port for the web interface" Type="Port" Display="always" Required="true" Mask="false">8115</Config>
+  <Config Name="Downloads" Target="/downloads" Default="/mnt/user/downloads" Mode="rw" Description="Your completed downloads folder. Best: use the same container path that Sonarr and Radarr use." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/downloads</Config>
+  <Config Name="App data" Target="/config" Default="/mnt/user/appdata/sweeparr" Mode="rw" Description="Settings and history" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sweeparr</Config>
+  <Config Name="Download roots" Target="DOWNLOAD_ROOTS" Default="/downloads" Mode="" Description="Comma separated container paths. Nothing outside these is ever deleted." Type="Variable" Display="always" Required="true" Mask="false">/downloads</Config>
+  <Config Name="Web password" Target="WEB_PASSWORD" Default="" Mode="" Description="Optional. Asks for this password on the web page (any user name)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Web host names" Target="WEB_HOSTNAMES" Default="" Mode="" Description="Only for a reverse proxy without a web password, for example sweeparr.example.com" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
