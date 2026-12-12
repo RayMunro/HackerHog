@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>delugecarousel</Name>
+  <Repository>ghcr.io/raymunro/delugecarousel:latest</Repository>
+  <Registry>https://github.com/RayMunro/delugecarousel/pkgs/container/delugecarousel</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RayMunro/delugecarousel/issues</Support>
+  <Project>https://github.com/RayMunro/delugecarousel</Project>
+  <Overview>Deluge Carousel moves slow or stalled Deluge downloads to the back of the queue so waiting torrents get a turn and your connection is put to use. It never removes anything and leaves paused torrents alone. A web page shows current speeds, the last hour, what each download is about to do, the queue and recent moves. It starts in dry run so you can check its choices first. Requires Deluge with its web UI and a limit on active downloads.</Overview>
+  <Category>Downloaders: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8113]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/RayMunro/HackerHog/main/templates/delugecarousel.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/RayMunro/delugecarousel/main/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/RayMunro/delugecarousel/main/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/RayMunro/delugecarousel/main/docs/screenshot.jpg</Screenshot>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Deluge 2 with the web UI enabled. In Deluge, set Preferences, Queue, Total active downloading to a number rather than unlimited.</Requires>
+  <License>GPL-3.0-or-later</License>
+  <MinVer>6.12.0</MinVer>
+  <Date>2026-12-12</Date>
+  <Config Name="Web interface port" Target="8113" Default="8113" Mode="tcp" Description="Port for the web interface" Type="Port" Display="always" Required="true" Mask="false">8113</Config>
+  <Config Name="Deluge web URL" Target="DELUGE_URL" Default="" Mode="" Description="For example http://192.168.1.10:8112. Use your server's IP, not localhost." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Deluge web password" Target="DELUGE_PASSWORD" Default="" Mode="" Description="Password for the Deluge web UI" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Dry run" Target="DRY_RUN" Default="true" Mode="" Description="true only reports what would happen. false rotates." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="Slow below (KiB/s)" Target="MIN_SPEED_KBPS" Default="20" Mode="" Description="Average speed under this counts as slow" Type="Variable" Display="always" Required="true" Mask="false">20</Config>
+  <Config Name="Minutes before rotating" Target="STALL_MINUTES" Default="10" Mode="" Description="How long a torrent gets to prove itself" Type="Variable" Display="always" Required="true" Mask="false">10</Config>
+  <Config Name="Line speed (Mbps)" Target="LINE_SPEED_MBPS" Default="0" Mode="" Description="Nothing is rotated while downloads use 80 percent or more of this. 0 turns the check off." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
+  <Config Name="Busy percent" Target="BUSY_PERCENT" Default="80" Mode="" Description="Share of line speed that counts as busy" Type="Variable" Display="advanced" Required="false" Mask="false">80</Config>
+  <Config Name="Max rotations per check" Target="MAX_ROTATIONS" Default="3" Mode="" Description="Most torrents moved in one check" Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
+  <Config Name="Check every (seconds)" Target="CHECK_SECONDS" Default="10" Mode="" Description="Time between checks" Type="Variable" Display="advanced" Required="false" Mask="false">10</Config>
+  <Config Name="Exclude label" Target="EXCLUDE_LABEL" Default="" Mode="" Description="Torrents with this Deluge label are never moved" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
