@@ -25,7 +25,7 @@
   <Requires>Deluge 2 with the web UI enabled. In Deluge, set Preferences, Queue, Total active downloading to a number rather than unlimited.</Requires>
   <License>GPL-3.0-or-later</License>
   <MinVer>6.12.0</MinVer>
-  <Date>2026-12-12</Date>
+  <Date>2026-12-23</Date>
   <Config Name="Web interface port" Target="8113" Default="8113" Mode="tcp" Description="Port for the web interface" Type="Port" Display="always" Required="true" Mask="false">8113</Config>
   <Config Name="Deluge web URL" Target="DELUGE_URL" Default="" Mode="" Description="For example http://192.168.1.10:8112. Use your server's IP, not localhost." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Deluge web password" Target="DELUGE_PASSWORD" Default="" Mode="" Description="Password for the Deluge web UI" Type="Variable" Display="always" Required="true" Mask="true"></Config>
@@ -37,4 +37,5 @@
   <Config Name="Max rotations per check" Target="MAX_ROTATIONS" Default="3" Mode="" Description="Most torrents moved in one check" Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
   <Config Name="Check every (seconds)" Target="CHECK_SECONDS" Default="10" Mode="" Description="Time between checks" Type="Variable" Display="advanced" Required="false" Mask="false">10</Config>
   <Config Name="Exclude label" Target="EXCLUDE_LABEL" Default="" Mode="" Description="Torrents with this Deluge label are never moved" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/delugecarousel" Mode="rw" Description="Keeps the speed set on the web page" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/delugecarousel</Config>
 </Container>
